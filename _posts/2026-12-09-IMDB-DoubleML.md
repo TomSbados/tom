@@ -1,4 +1,9 @@
-## Debiasing IMDB Reviews With Double ML
+---
+layout: post
+title: Debiasing IMDB Reviews With Double ML
+date: 2026-12-09
+---
+
 When I am looking for a new movie to watch, I find that the IMDB score most closely mimics the intrinsic "quality" of the movie. However, an issue arises when you are deciding between movies from different genres.
 
 
