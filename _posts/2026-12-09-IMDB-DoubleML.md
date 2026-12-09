@@ -21,7 +21,7 @@ Another option would be to fit a linear model on the concatenated movie feature
 ## Confounder Bias
 The question we have been asking is to isolate the effect of the genre on the rating to extract only the quality. However, there are many confounders that influence both the genre of the movie and the quality of the movie.
 
-![Causal Graph](assets/Digraph.gv.jpg)
+![Causal Graph](assets/IMDB/DoubleML/Digraph.gv.jpg)
 
 We can use double machine learning (DoubleML) to get an isolate the effect of genre $\rightarrow$ rating, giving us a metric we can use to compare *Life of Brian* and *The Godfather*.
 
@@ -62,7 +62,7 @@ A multi-hot vector is the same as a one-hot vector but we have multiples 1s in a
 
 In our dataset, a movie can have up to 3 genres. The reason this needs careful handling is because we must run an unregularized regression in our final step, and when genres co-occur `(Action, Adventure)` this can inflate the standard errors in our final estimate.
 
-![Genre Correlation Heatmap](assets/Genre%20Correlation.jpg)
+![Genre Correlation Heatmap](assets/IMDB-DoubleML/Genre%20Correlation.jpg)
 
 From the correlational heatmap, we can see that correlation between genres is fairly weak, with the notable exception of the (Action, Adventure, Animation) cluster. This is something we need to keep in mind, and may need to collapse genres into their own columns such as Action-Adventure and Adventure-Animation.
 
