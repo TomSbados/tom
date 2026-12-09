@@ -1,0 +1,5 @@
+title: Your Name
+description: Notes on code, math, and systems.
+theme: minima
+plugins:
+  - jekyll-feed
