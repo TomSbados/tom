@@ -38,10 +38,10 @@ We orthogonalize the treatment variable relative to the pretreatment confounders
 
 ### The Steps
 
-1. Model $g(W) \approx \mathbb{E}[Y | W]$ and compute the residuals $\tilde Y = Y - g(W)$
+1. Model $$g(W) \approx \mathbb{E}[Y | W]$$ and compute the residuals $$\tilde Y = Y - g(W)$$
 
     - This removes the information about the rating that came from the pretreatment confounders.
-2. Model $m(W) \approx \mathbb{E}[T | W]$ and compute the residuals $\tilde T = T - m(W)$
+2. Model $$m(W) \approx \mathbb{E}[T | W]$$ and compute the residuals $$\tilde T = T - m(W)$$
 
     - This removes the information about the genre that came from the pretreatment confounders.
 3. Regress $\tilde Y \sim \tilde T$.

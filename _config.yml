@@ -1,5 +1,6 @@
 title: Tomas Dos Santos
 description: Notes on code, math, and stats.
 theme: minima
+markdown: kramdown
 plugins:
   - jekyll-feed
