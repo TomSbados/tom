@@ -21,7 +21,7 @@ Another option would be to fit a linear model on the concatenated movie feature
 ## Confounder Bias
 The question we have been asking is to isolate the effect of the genre on the rating to extract only the quality. However, there are many confounders that influence both the genre of the movie and the quality of the movie.
 
-![Causal Graph](assets/IMDB/DoubleML/Digraph.gv.jpg)
+![Causal Graph](../assets/IMDB/DoubleML/Digraph.gv.jpg)
 
 We can use double machine learning (DoubleML) to get an isolate the effect of genre $\rightarrow$ rating, giving us a metric we can use to compare *Life of Brian* and *The Godfather*.
 
