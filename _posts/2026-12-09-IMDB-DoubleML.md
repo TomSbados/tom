@@ -14,14 +14,14 @@ Because of this, if you're in the mood for either genre, it can be hard to decid
 
 
 ## Alternative Rating Methods
-The naive solution would be to simply stack rank movies only against other movies from the same genre using their percentiles. That would place Life of Brian and The Godfather each at the 99th percentiles of their genres. However, while this might work for deciding between movies within the same genre, it ignores the reality that there are many more low-budget comedy movies with poor writing that a studio pushed through while the only drama movies that get through to production probably already had substantial backing. This will over-inflate comedy movies since it is competing against a much weaker pool.
+The naive solution would be to simply stack rank movies only against other movies from the same genre using their percentiles. That would place *Life of Brian* and *The Godfather* each at the 99th percentiles of their genres. However, while this might work for deciding between movies within the same genre, it ignores the reality that there are many more low-budget comedy movies with poor writing that a studio pushed through while the only drama movies that get through to production probably already had substantial backing. This will over-inflate comedy movies since it is competing against a much weaker pool.
 
 Another option would be to fit a linear model on the concatenated movie features of `year, director, budget` with a multi-hot `genre` vector and observe the coefficients of each entry in `genre`. This beats the percentile score because it takes into account additional covariates but introduces regularization bias due to confounding of variables like `budget` and `genre`. When we fit a linear model with collinear features `budget, genre`, the model will either push one feature to zero (lasso) or split their coefficients (ridge) based on whichever feature had higher predictive power in our training data. This is great if we only care about *predictive* power, but it creates bias in our estimands.
 
 ## Confounder Bias
 The question we have been asking is to isolate the effect of the genre on the rating to extract only the quality. However, there are many confounders that influence both the genre of the movie and the quality of the movie.
 
-![Causal Graph](../assets/IMDB/DoubleML/Digraph.gv.jpg)
+![Causal Graph](/assets/IMDB-DoubleML/Digraph.gv.jpg)
 
 We can use double machine learning (DoubleML) to get an isolate the effect of genre $\rightarrow$ rating, giving us a metric we can use to compare *Life of Brian* and *The Godfather*.
 
@@ -62,7 +62,7 @@ A multi-hot vector is the same as a one-hot vector but we have multiples 1s in a
 
 In our dataset, a movie can have up to 3 genres. The reason this needs careful handling is because we must run an unregularized regression in our final step, and when genres co-occur `(Action, Adventure)` this can inflate the standard errors in our final estimate.
 
-![Genre Correlation Heatmap](assets/IMDB-DoubleML/Genre%20Correlation.jpg)
+![Genre Correlation Heatmap](/assets/IMDB-DoubleML/Genre%20Correlation.jpg)
 
 From the correlational heatmap, we can see that correlation between genres is fairly weak, with the notable exception of the (Action, Adventure, Animation) cluster. This is something we need to keep in mind, and may need to collapse genres into their own columns such as Action-Adventure and Adventure-Animation.
 
@@ -185,7 +185,7 @@ plt.show()
 ```
 </details>
 
-![Genre Effects](assets/Effect%20Sizes.jpg)
+![Genre Effects](/assets/IMDB-DoubleML/Effect%20Sizes.jpg)
 
 
 As you can see, Documentary, Drama, and Animation benefit from substantial score boosts due to their genres, while Action, Family, and Horror face the opposite effect. This places a film like *The Exorcist* (8.1 Horror) with a +0.3 correction factor closer to an 8.6 Drama film with a -0.2 correction factor since it shatters its genre bias.
