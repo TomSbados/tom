@@ -88,7 +88,7 @@ In this case, we use a set of pretreatment confounders shown in the causal graph
 
 The data used comes from the daily [IMDB dataset](https://datasets.imdbws.com/) as well as an export from [TMDB](https://themoviedb.org).
 
-<details>
+<details markdown='1'>
 <summary>IMDB Dataset Sample</summary>
 
 |    | tconst    |   averageRating |   numVotes | primaryTitle     |   startYear |   runtimeMinutes | genres               |
@@ -99,7 +99,7 @@ The data used comes from the daily [IMDB dataset](https://datasets.imdbws.com/) 
 
 </details>
 
-<details>
+<details markdown='1'>
 <summary>TMDB Dataset Sample</summary>
 
 |    | imdb_id   | original_language   | has_poster   | tmdb_genres                    | keywords                                                             |   budget | is_sequel_or_franchise   | release_date   | mpaa_rating   | is_theatrical_release   | top_cast                                                              |   cast_count | writers                                                         |
@@ -133,7 +133,7 @@ est.const_marginal_effect_interval()
 
 Giving us the graph below:
 
-<details>
+<details markdown='1'>
 
 <summary>Plot Code</summary>
 
