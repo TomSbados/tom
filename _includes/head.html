@@ -4,6 +4,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {%- seo -%}
   <link rel="stylesheet" href="{{ "/assets/main.css" | relative_url }}">
+  <style>
+    .wrapper {
+      max-width: 960px; /* Default Minima width is 800px; adjust between 900px and 1050px */
+    }
+
+    /* Keep wide Markdown tables (like inside <details>) scrollable instead of breaking layout */
+    .post-content table {
+      display: block;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+  </style>
   {%- feed_meta -%}
   <script>
     MathJax = {
